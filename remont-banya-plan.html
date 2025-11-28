@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ремонт Баня Акация - План</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 30px 0 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .nav-tab {
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .view-container {
+            display: none;
+        }
+
+        .view-container.active {
+            display: block;
+        }
+
+        .progress-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .timeline {
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .timeline h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .timeline-bar {
+            height: 40px;
+            background: #e9ecef;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .timeline-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .phases {
+            padding: 30px;
+        }
+
+        .phase {
+            margin-bottom: 40px;
+            border-left: 4px solid #667eea;
+            padding-left: 20px;
+        }
+
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .phase-header:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .phase-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .phase-title h3 {
+            color: #2c3e50;
+            font-size: 1.5em;
+        }
+
+        .phase-dates {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .phase-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .badge-critical {
+            background: #dc3545;
+            color: white;
+        }
+
+        .badge-important {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .badge-normal {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-completed {
+            background: #6c757d;
+            color: white;
+        }
+
+        .tasks {
+            margin-top: 15px;
+        }
+
+        .task {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .task:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .task.completed {
+            opacity: 0.6;
+            background: #f8f9fa;
+        }
+
+        .task.completed .task-text {
+            text-decoration: line-through;
+        }
+
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-text {
+            color: #2c3e50;
+            font-size: 1.05em;
+            margin-bottom: 5px;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .task-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85em;
+            color: #6c757d;
+        }
+
+        .icon {
+            font-style: normal;
+        }
+
+        .dependency-note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px 15px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #856404;
+        }
+
+        .actions {
+            padding: 30px;
+            background: #f8f9fa;
+            border-top: 3px solid #e9ecef;
+        }
+
+        .actions h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            .actions {
+                display: none;
+            }
+
+            .phase-header {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .progress-overview {
+                grid-template-columns: 1fr;
+            }
+
+            .phase-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .task-meta {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .collapsible-content.active {
+            max-height: 5000px;
+        }
+
+        .expand-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .expand-icon.rotated {
+            transform: rotate(180deg);
+        }
+
+        /* Gantt Chart Styles */
+        .gantt-container {
+            padding: 30px;
+            background: white;
+        }
+
+        .gantt-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .gantt-legend {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .gantt-canvas-wrapper {
+            overflow-x: auto;
+            overflow-y: auto;
+            max-height: 800px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            background: white;
+            position: relative;
+        }
+
+        #ganttCanvas {
+            display: block;
+            cursor: grab;
+        }
+
+        #ganttCanvas:active {
+            cursor: grabbing;
+        }
+
+        .gantt-zoom-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .zoom-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .zoom-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+            max-width: 300px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .tooltip.show {
+            display: block;
+        }
+
+        .tooltip-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 5px;
+        }
+
+        .tooltip-info {
+            font-size: 0.85em;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛁 Ремонт Баня Акация</h1>
+            <div class="subtitle">Проектен план и проследяване на прогреса</div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchView('tasklist')">📋 Списък задачи</button>
+                <button class="nav-tab" onclick="switchView('gantt')">📊 Gantt Chart</button>
+            </div>
+        </header>
+
+        <!-- Task List View -->
+        <div id="tasklist-view" class="view-container active">
+
+        <div class="progress-overview">
+            <div class="stat-card">
+                <div class="stat-number" id="totalTasks">0</div>
+                <div class="stat-label">Общо задачи</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="completedTasks">0</div>
+                <div class="stat-label">Завършени</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="remainingTasks">0</div>
+                <div class="stat-label">Остават</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="progressPercent">0%</div>
+                <div class="stat-label">Прогрес</div>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <h2>📊 Обща времева линия</h2>
+            <div class="timeline-bar">
+                <div class="timeline-progress" id="timelineProgress">0%</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; color: #6c757d; font-size: 0.9em;">
+                <span>11 ноември (начало)</span>
+                <span>17 ноември</span>
+                <span>21 ноември</span>
+                <span>29 ноември</span>
+                <span>Края на декември</span>
+            </div>
+        </div>
+
+        <div class="phases">
+            <!-- ФАЗА 1 -->
+            <div class="phase">
+                <div class="phase-header" onclick="togglePhase('phase1')">
+                    <div class="phase-title">
+                        <span class="expand-icon" id="phase1-icon">▼</span>
+                        <h3>ФАЗА 1: Планиране и консултации</h3>
+                        <span class="phase-badge badge-critical">КРИТИЧНА</span>
+                    </div>
+                    <div class="phase-dates">11-17 ноември (7 дни)</div>
+                </div>
+                <div class="collapsible-content active" id="phase1-content">
+                    <div class="tasks">
+                        <div class="task" data-task-id="1">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(1)">
+                            <div class="task-content">
+                                <div class="task-text">Обади на Жоро Тодоров - могат ли да се отрежат тръбите в банята</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 12.11</span>
+                                    <span class="task-meta-item"><span class="icon">🔥</span> СПЕШНО</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="2">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(2)">
+                            <div class="task-content">
+                                <div class="task-text">Насрочи визита на електроспециалист (от екипа на Тошко)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти/Тошко</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 13.11</span>
+                                    <span class="task-meta-item"><span class="icon">🔥</span> СПЕШНО</span>
+                                </div>
+                                <div class="dependency-note">
+                                    ⚠️ Блокира избора на уреди! Трябва да знаем къде ще се монтират: бойлер, отоплително тяло, вентилация, контакти, осветление
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="3">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(3)">
+                            <div class="task-content">
+                                <div class="task-text">Поискай от Дани точни размери - квадратура на всяка стена и пода</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 13.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="4">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(4)">
+                            <div class="task-content">
+                                <div class="task-text">Проведи консултация с електроспециалиста</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Всички</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 13-15.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="5">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(5)">
+                            <div class="task-content">
+                                <div class="task-text">Финализирай спецификациите за бойлера (място, вид, размер, мощност, връзка с душа)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 15.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="6">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(6)">
+                            <div class="task-content">
+                                <div class="task-text">Проучи стандарти за подови сифони и избери конструкция</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 17.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="7">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(7)">
+                            <div class="task-content">
+                                <div class="task-text">Избери всички ВиК уреди (WC, шкаф-мивка, батерия, душ, аксесоари)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 17.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="8">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(8)">
+                            <div class="task-content">
+                                <div class="task-text">Изпрати избраните варианти за сифони на Тошко за съгласуване</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 17.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="9">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(9)">
+                            <div class="task-content">
+                                <div class="task-text">Изпрати списък с ВиК уреди на Тошко и Антония за одобрение</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 17.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="10">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(10)">
+                            <div class="task-content">
+                                <div class="task-text">Консултирай се за вентилатора (купения) - монтаж и спецификации</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти/Тошко</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 17.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="11">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(11)">
+                            <div class="task-content">
+                                <div class="task-text">Уточни къде и какви контакти около плота на мивката</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти/Електроспециалист</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 17.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="12">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(12)">
+                            <div class="task-content">
+                                <div class="task-text">Определи къде ще се постави отоплителното тяло и съгласувай дизайна</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти/Тошко</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 17.11</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ФАЗА 2 -->
+            <div class="phase">
+                <div class="phase-header" onclick="togglePhase('phase2')">
+                    <div class="phase-title">
+                        <span class="expand-icon" id="phase2-icon">▼</span>
+                        <h3>ФАЗА 2: Дизайн и планиране на доставките</h3>
+                        <span class="phase-badge badge-critical">КРИТИЧНА</span>
+                    </div>
+                    <div class="phase-dates">18-21 ноември (4 дни)</div>
+                </div>
+                <div class="collapsible-content active" id="phase2-content">
+                    <div class="tasks">
+                        <div class="task" data-task-id="13">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(13)">
+                            <div class="task-content">
+                                <div class="task-text">Разгледай магазини за фаянс и плочки - идентифицирай 2-3 доставчика</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 18-19.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="14">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(14)">
+                            <div class="task-content">
+                                <div class="task-text">Получи размерите от Дани и изчисли необходимите квадратури</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 18.11</span>
+                                </div>
+                                <div class="dependency-note">
+                                    ⚠️ Зависи от: Получени размери от Дани (задача #3)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="15">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(15)">
+                            <div class="task-content">
+                                <div class="task-text">Избери стил и варианти за плочки (стени + под)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 19-20.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="16">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(16)">
+                            <div class="task-content">
+                                <div class="task-text">Поискай 3D модел на избраните плочки (ако е налично)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти/Магазин</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 20.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="17">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(17)">
+                            <div class="task-content">
+                                <div class="task-text">Изпрати избора на плочки на Тошко и Антония за одобрение</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 21.11</span>
+                                    <span class="task-meta-item"><span class="icon">🔥</span> ДЕДЛАЙН</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="18">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(18)">
+                            <div class="task-content">
+                                <div class="task-text">Вземи решение за окачен таван vs. стандартен</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти/Тошко</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 21.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="19">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(19)">
+                            <div class="task-content">
+                                <div class="task-text">Съгласувай интеграцията на осветлението в тавана</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти/Тошко</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 21.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="20">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(20)">
+                            <div class="task-content">
+                                <div class="task-text">Определи размери, място и вид монтаж на огледалото</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 21.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="21">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(21)">
+                            <div class="task-content">
+                                <div class="task-text">Координирай разположението на огледалото с избора на плочки</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> До 21.11</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ФАЗА 3 -->
+            <div class="phase">
+                <div class="phase-header" onclick="togglePhase('phase3')">
+                    <div class="phase-title">
+                        <span class="expand-icon" id="phase3-icon">▼</span>
+                        <h3>ФАЗА 3: Покупки и подготовка на обекта</h3>
+                        <span class="phase-badge badge-critical">КРИТИЧНА</span>
+                    </div>
+                    <div class="phase-dates">22-29 ноември (8 дни)</div>
+                </div>
+                <div class="collapsible-content active" id="phase3-content">
+                    <div class="tasks">
+                        <div class="task" data-task-id="22">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(22)">
+                            <div class="task-content">
+                                <div class="task-text">Купи всички одобрени ВиК уреди (WC, шкаф-мивка, батерия, душ, аксесоари)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 22-25.11</span>
+                                    <span class="task-meta-item"><span class="icon">💰</span> РАЗХОД</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="23">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(23)">
+                            <div class="task-content">
+                                <div class="task-text">Купи плочки (с 10% запас) и фугиращи материали</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 22-25.11</span>
+                                    <span class="task-meta-item"><span class="icon">💰</span> РАЗХОД</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="24">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(24)">
+                            <div class="task-content">
+                                <div class="task-text">Купи подови сифони (одобрените варианти)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 22-25.11</span>
+                                    <span class="task-meta-item"><span class="icon">💰</span> РАЗХОД</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="25">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(25)">
+                            <div class="task-content">
+                                <div class="task-text">Уточни логистиката на доставките (собствен транспорт vs. Тошко)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти/Тошко</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 22-23.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="26">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(26)">
+                            <div class="task-content">
+                                <div class="task-text">Насрочи доставки на всички материали до апартамента</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 25-28.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="27">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(27)">
+                            <div class="task-content">
+                                <div class="task-text">Антония организира визита на дърводелец за врата</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Антония</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 22-24.11</span>
+                                    <span class="task-meta-item"><span class="icon">🔥</span> ВАЖНО</span>
+                                </div>
+                                <div class="dependency-note">
+                                    ⚠️ КРИТИЧНО: Вратата трябва да е сменена/обърната до 29.11!
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="28">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(28)">
+                            <div class="task-content">
+                                <div class="task-text">Огледът на вратата от дърводелеца е завършен</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Дърводелец</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 25-26.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="29">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(29)">
+                            <div class="task-content">
+                                <div class="task-text">Вратата на банята е сменена или обърната</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Дърводелец</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 27-29.11</span>
+                                    <span class="task-meta-item"><span class="icon">🔥</span> ДЕДЛАЙН 29.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="30">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(30)">
+                            <div class="task-content">
+                                <div class="task-text">Освободи изцяло хола от вещи</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 25-28.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="31">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(31)">
+                            <div class="task-content">
+                                <div class="task-text">Покрий хола с найлони и картони за защита</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти/Тошко</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 28.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="32">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(32)">
+                            <div class="task-content">
+                                <div class="task-text">Финален обход преди строителство с Тошко</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Всички</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 29.11</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="33">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(33)">
+                            <div class="task-content">
+                                <div class="task-text">Потвърди готовността на Тошко за начало на строителството</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Ти/Тошко</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 29.11</span>
+                                    <span class="task-meta-item"><span class="icon">🔥</span> КРИТИЧНО</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ФАЗА 4 -->
+            <div class="phase">
+                <div class="phase-header" onclick="togglePhase('phase4')">
+                    <div class="phase-title">
+                        <span class="expand-icon" id="phase4-icon">▼</span>
+                        <h3>ФАЗА 4: Строителство - Седмица 1</h3>
+                        <span class="phase-badge badge-important">АКТИВНА ФАЗА</span>
+                    </div>
+                    <div class="phase-dates">30 ноември - 6 декември</div>
+                </div>
+                <div class="collapsible-content active" id="phase4-content">
+                    <div class="tasks">
+                        <div class="task" data-task-id="34">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(34)">
+                            <div class="task-content">
+                                <div class="task-text">Започва рушене (стари плочки, фаянс, евентуално тръби)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 30.11 - 2.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="35">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(35)">
+                            <div class="task-content">
+                                <div class="task-text">Изхвърляне на отпадъците от рушенето</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 2-3.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="36">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(36)">
+                            <div class="task-content">
+                                <div class="task-text">Груба електро инсталация (кутии, кабели)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Електроспециалист</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 3-5.12</span>
+                                </div>
+                                <div class="dependency-note">
+                                    ⚠️ ВАЖНО: Трябва да се извърши веднага след къртенето! Координирай с Тошко точните дати.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="37">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(37)">
+                            <div class="task-content">
+                                <div class="task-text">Груба ВиК инсталация (нови тръби ако е нужно, подготовка за сифони)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 4-6.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="38">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(38)">
+                            <div class="task-content">
+                                <div class="task-text">Подготовка на мястото за бойлера</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 5-6.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="39">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(39)">
+                            <div class="task-content">
+                                <div class="task-text">Инсталиране на подови сифони</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 5-6.12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ФАЗА 5 -->
+            <div class="phase">
+                <div class="phase-header" onclick="togglePhase('phase5')">
+                    <div class="phase-title">
+                        <span class="expand-icon" id="phase5-icon">▼</span>
+                        <h3>ФАЗА 5: Строителство - Седмица 2</h3>
+                        <span class="phase-badge badge-normal">ПРЕДСТОЯЩА</span>
+                    </div>
+                    <div class="phase-dates">7-13 декември</div>
+                </div>
+                <div class="collapsible-content active" id="phase5-content">
+                    <div class="tasks">
+                        <div class="task" data-task-id="40">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(40)">
+                            <div class="task-content">
+                                <div class="task-text">Хидроизолация на пода и критичните зони</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 7-8.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="41">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(41)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на таван (окачен или стандартен)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 9-10.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="42">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(42)">
+                            <div class="task-content">
+                                <div class="task-text">Преглед преди полагане на плочки</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Всички</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 10.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="43">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(43)">
+                            <div class="task-content">
+                                <div class="task-text">Полагане на подови плочки</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 11-12.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="44">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(44)">
+                            <div class="task-content">
+                                <div class="task-text">Изсъхване на подовите плочки (24-48 часа)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> -</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 12-13.12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ФАЗА 6 -->
+            <div class="phase">
+                <div class="phase-header" onclick="togglePhase('phase6')">
+                    <div class="phase-title">
+                        <span class="expand-icon" id="phase6-icon">▼</span>
+                        <h3>ФАЗА 6: Строителство - Седмица 3</h3>
+                        <span class="phase-badge badge-normal">ПРЕДСТОЯЩА</span>
+                    </div>
+                    <div class="phase-dates">14-20 декември</div>
+                </div>
+                <div class="collapsible-content active" id="phase6-content">
+                    <div class="tasks">
+                        <div class="task" data-task-id="45">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(45)">
+                            <div class="task-content">
+                                <div class="task-text">Полагане на стенни плочки</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 14-17.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="46">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(46)">
+                            <div class="task-content">
+                                <div class="task-text">Фугиране на всички плочки</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 18-19.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="47">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(47)">
+                            <div class="task-content">
+                                <div class="task-text">Почистване след плочкаджийски работи</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 19-20.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="48">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(48)">
+                            <div class="task-content">
+                                <div class="task-text">Изсъхване на фугите (24-48 часа)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> -</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 19-20.12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ФАЗА 7 -->
+            <div class="phase">
+                <div class="phase-header" onclick="togglePhase('phase7')">
+                    <div class="phase-title">
+                        <span class="expand-icon" id="phase7-icon">▼</span>
+                        <h3>ФАЗА 7: Финализация и монтаж на уреди</h3>
+                        <span class="phase-badge badge-normal">ПРЕДСТОЯЩА</span>
+                    </div>
+                    <div class="phase-dates">21-30 декември</div>
+                </div>
+                <div class="collapsible-content active" id="phase7-content">
+                    <div class="tasks">
+                        <div class="task" data-task-id="49">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(49)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на осветителни тела</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Електроспециалист</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 21-22.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="50">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(50)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на вентилатора</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Електроспециалист</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 22.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="51">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(51)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на отоплителното тяло</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 22-23.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="52">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(52)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на бойлера</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 23.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="53">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(53)">
+                            <div class="task-content">
+                                <div class="task-text">Свързване на бойлера с електричеството и водата</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Електроспециалист/Тошко</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 23-24.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="54">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(54)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на WC</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 24.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="55">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(55)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на шкаф-мивка</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 24-25.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="56">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(56)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на батерията за мивката</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 25.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="57">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(57)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на душ системата</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 25-26.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="58">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(58)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на контактите</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Електроспециалист</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 26.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="59">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(59)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на огледалото</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 27.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="60">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(60)">
+                            <div class="task-content">
+                                <div class="task-text">Монтиране на аксесоари (закачалки, държачи и др.)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 27-28.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="61">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(61)">
+                            <div class="task-content">
+                                <div class="task-text">Финални електрически връзки и тестване</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Електроспециалист</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 28.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="62">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(62)">
+                            <div class="task-content">
+                                <div class="task-text">Тестване на всички ВиК уреди (течове, налягане)</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 28-29.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="63">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(63)">
+                            <div class="task-content">
+                                <div class="task-text">Финално почистване на банята</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Тошко екип</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 29.12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task" data-task-id="64">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(64)">
+                            <div class="task-content">
+                                <div class="task-text">Приемане на работата - финален оглед</div>
+                                <div class="task-meta">
+                                    <span class="task-meta-item"><span class="icon">👤</span> Всички</span>
+                                    <span class="task-meta-item"><span class="icon">📅</span> 30.12</span>
+                                    <span class="task-meta-item"><span class="icon">🎉</span> ЗАВЪРШВАНЕ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <h2>🛠️ Действия</h2>
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="window.print()">📄 Принтирай</button>
+                <button class="btn btn-secondary" onclick="exportData()">💾 Експортирай данни</button>
+                <button class="btn btn-success" onclick="markAllCompleted()">✅ Маркирай всички като завършени</button>
+                <button class="btn btn-danger" onclick="resetProgress()">🔄 Нулирай прогреса</button>
+            </div>
+        </div>
+        </div>
+        <!-- End Task List View -->
+
+        <!-- Gantt Chart View -->
+        <div id="gantt-view" class="view-container">
+            <div class="gantt-container">
+                <h2 style="color: #2c3e50; margin-bottom: 20px;">📊 Gantt Chart - Времева линия на проекта</h2>
+                
+                <div class="gantt-controls">
+                    <div class="gantt-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #667eea;"></div>
+                            <span>Фаза 1: Планиране</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #764ba2;"></div>
+                            <span>Фаза 2: Дизайн</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #f093fb;"></div>
+                            <span>Фаза 3: Покупки</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #4facfe;"></div>
+                            <span>Фаза 4-7: Строителство</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #28a745; opacity: 0.6;"></div>
+                            <span>Завършена задача</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #dc3545;"></div>
+                            <span>🔥 Критична задача</span>
+                        </div>
+                    </div>
+                    <div class="gantt-zoom-controls">
+                        <button class="zoom-btn" onclick="zoomGantt(-1)">🔍− Zoom Out</button>
+                        <button class="zoom-btn" onclick="zoomGantt(1)">🔍+ Zoom In</button>
+                        <button class="zoom-btn" onclick="resetGanttZoom()">↺ Reset</button>
+                    </div>
+                </div>
+
+                <div class="gantt-canvas-wrapper" id="ganttWrapper">
+                    <canvas id="ganttCanvas"></canvas>
+                </div>
+
+                <div class="tooltip" id="ganttTooltip">
+                    <div class="tooltip-title" id="tooltipTitle"></div>
+                    <div class="tooltip-info" id="tooltipInfo"></div>
+                </div>
+            </div>
+        </div>
+        <!-- End Gantt Chart View -->
+    </div>
+
+    <script>
+        // Initialize tasks from localStorage or create new
+        let tasks = {};
+        const totalTasksCount = 64;
+
+        // Gantt Chart Configuration
+        let ganttConfig = {
+            zoom: 1,
+            offsetX: 0,
+            offsetY: 0,
+            isDragging: false,
+            dragStartX: 0,
+            dragStartY: 0
+        };
+
+        // Task data structure for Gantt Chart
+        const ganttTasks = [
+            // Phase 1: Planning (11-17 Nov)
+            {id: 1, name: "Обади на Жоро Тодоров за тръбите", start: "2024-11-11", duration: 1, phase: 1, critical: true, dependencies: []},
+            {id: 2, name: "Насрочи електроспециалист", start: "2024-11-11", duration: 2, phase: 1, critical: true, dependencies: []},
+            {id: 3, name: "Поискай размери от Дани", start: "2024-11-11", duration: 2, phase: 1, critical: false, dependencies: []},
+            {id: 4, name: "Консултация с електроспециалист", start: "2024-11-13", duration: 2, phase: 1, critical: true, dependencies: [2]},
+            {id: 5, name: "Финализирай спецификации за бойлера", start: "2024-11-13", duration: 2, phase: 1, critical: true, dependencies: [4]},
+            {id: 6, name: "Проучи стандарти за подови сифони", start: "2024-11-14", duration: 3, phase: 1, critical: false, dependencies: []},
+            {id: 7, name: "Избери всички ВиК уреди", start: "2024-11-14", duration: 3, phase: 1, critical: true, dependencies: [4]},
+            {id: 8, name: "Изпрати варианти за сифони на Тошко", start: "2024-11-17", duration: 1, phase: 1, critical: true, dependencies: [6]},
+            {id: 9, name: "Изпрати ВиК уреди за одобрение", start: "2024-11-17", duration: 1, phase: 1, critical: true, dependencies: [7]},
+            {id: 10, name: "Консултация за вентилатора", start: "2024-11-15", duration: 2, phase: 1, critical: false, dependencies: [4]},
+            {id: 11, name: "Уточни контакти около мивката", start: "2024-11-15", duration: 2, phase: 1, critical: false, dependencies: [4]},
+            {id: 12, name: "Определи място за отоплително тяло", start: "2024-11-15", duration: 2, phase: 1, critical: false, dependencies: [4]},
+
+            // Phase 2: Design (18-21 Nov)
+            {id: 13, name: "Разгледай магазини за фаянс", start: "2024-11-18", duration: 2, phase: 2, critical: true, dependencies: []},
+            {id: 14, name: "Получи размери от Дани", start: "2024-11-18", duration: 1, phase: 2, critical: true, dependencies: [3]},
+            {id: 15, name: "Избери стил и варианти за плочки", start: "2024-11-19", duration: 2, phase: 2, critical: true, dependencies: [13, 14]},
+            {id: 16, name: "Поискай 3D модел на плочките", start: "2024-11-20", duration: 1, phase: 2, critical: false, dependencies: [15]},
+            {id: 17, name: "Изпрати плочки за одобрение", start: "2024-11-21", duration: 1, phase: 2, critical: true, dependencies: [15]},
+            {id: 18, name: "Реши за окачен таван", start: "2024-11-18", duration: 3, phase: 2, critical: false, dependencies: []},
+            {id: 19, name: "Съгласувай осветление в тавана", start: "2024-11-19", duration: 2, phase: 2, critical: false, dependencies: [18]},
+            {id: 20, name: "Определи размери на огледалото", start: "2024-11-19", duration: 2, phase: 2, critical: false, dependencies: []},
+            {id: 21, name: "Координирай огледало с плочките", start: "2024-11-20", duration: 1, phase: 2, critical: false, dependencies: [15, 20]},
+
+            // Phase 3: Procurement (22-29 Nov)
+            {id: 22, name: "Купи ВиК уреди", start: "2024-11-22", duration: 3, phase: 3, critical: true, dependencies: [9]},
+            {id: 23, name: "Купи плочки с 10% запас", start: "2024-11-22", duration: 3, phase: 3, critical: true, dependencies: [17]},
+            {id: 24, name: "Купи подови сифони", start: "2024-11-22", duration: 3, phase: 3, critical: true, dependencies: [8]},
+            {id: 25, name: "Уточни логистика на доставките", start: "2024-11-22", duration: 1, phase: 3, critical: true, dependencies: []},
+            {id: 26, name: "Насрочи доставки до апартамента", start: "2024-11-25", duration: 3, phase: 3, critical: true, dependencies: [22, 23, 24, 25]},
+            {id: 27, name: "Антония организира дърводелец", start: "2024-11-22", duration: 2, phase: 3, critical: true, dependencies: []},
+            {id: 28, name: "Оглед на вратата", start: "2024-11-25", duration: 1, phase: 3, critical: true, dependencies: [27]},
+            {id: 29, name: "Смяна/обръщане на вратата", start: "2024-11-27", duration: 2, phase: 3, critical: true, dependencies: [28]},
+            {id: 30, name: "Освободи хола", start: "2024-11-25", duration: 3, phase: 3, critical: true, dependencies: []},
+            {id: 31, name: "Покрий хола с найлони", start: "2024-11-28", duration: 1, phase: 3, critical: true, dependencies: [30]},
+            {id: 32, name: "Финален обход с Тошко", start: "2024-11-29", duration: 1, phase: 3, critical: true, dependencies: [29, 31, 26]},
+            {id: 33, name: "Потвърди готовност на Тошко", start: "2024-11-29", duration: 1, phase: 3, critical: true, dependencies: [32]},
+
+            // Phase 4: Construction Week 1 (30 Nov - 6 Dec)
+            {id: 34, name: "Рушене", start: "2024-11-30", duration: 3, phase: 4, critical: true, dependencies: [33]},
+            {id: 35, name: "Изхвърляне отпадъци", start: "2024-12-02", duration: 1, phase: 4, critical: false, dependencies: [34]},
+            {id: 36, name: "Груба електро инсталация", start: "2024-12-03", duration: 2, phase: 4, critical: true, dependencies: [34]},
+            {id: 37, name: "Груба ВиК инсталация", start: "2024-12-04", duration: 2, phase: 4, critical: true, dependencies: [34]},
+            {id: 38, name: "Подготовка място за бойлер", start: "2024-12-05", duration: 1, phase: 4, critical: false, dependencies: [36, 37]},
+            {id: 39, name: "Инсталиране подови сифони", start: "2024-12-05", duration: 1, phase: 4, critical: true, dependencies: [37]},
+
+            // Phase 5: Construction Week 2 (7-13 Dec)
+            {id: 40, name: "Хидроизолация", start: "2024-12-07", duration: 2, phase: 5, critical: true, dependencies: [39]},
+            {id: 41, name: "Монтиране на таван", start: "2024-12-09", duration: 2, phase: 5, critical: true, dependencies: [36, 40]},
+            {id: 42, name: "Преглед преди плочки", start: "2024-12-10", duration: 1, phase: 5, critical: true, dependencies: [41]},
+            {id: 43, name: "Полагане подови плочки", start: "2024-12-11", duration: 2, phase: 5, critical: true, dependencies: [42]},
+            {id: 44, name: "Изсъхване подови плочки", start: "2024-12-12", duration: 1, phase: 5, critical: false, dependencies: [43]},
+
+            // Phase 6: Construction Week 3 (14-20 Dec)
+            {id: 45, name: "Полагане стенни плочки", start: "2024-12-14", duration: 4, phase: 6, critical: true, dependencies: [44]},
+            {id: 46, name: "Фугиране плочки", start: "2024-12-18", duration: 2, phase: 6, critical: true, dependencies: [45]},
+            {id: 47, name: "Почистване", start: "2024-12-19", duration: 1, phase: 6, critical: false, dependencies: [46]},
+            {id: 48, name: "Изсъхване фуги", start: "2024-12-19", duration: 1, phase: 6, critical: false, dependencies: [46]},
+
+            // Phase 7: Finalization (21-30 Dec)
+            {id: 49, name: "Монтиране осветление", start: "2024-12-21", duration: 2, phase: 7, critical: true, dependencies: [48]},
+            {id: 50, name: "Монтиране вентилатор", start: "2024-12-22", duration: 1, phase: 7, critical: true, dependencies: [49]},
+            {id: 51, name: "Монтиране отоплително тяло", start: "2024-12-22", duration: 2, phase: 7, critical: true, dependencies: [48]},
+            {id: 52, name: "Монтиране бойлер", start: "2024-12-23", duration: 1, phase: 7, critical: true, dependencies: [49, 51]},
+            {id: 53, name: "Свързване бойлер", start: "2024-12-23", duration: 1, phase: 7, critical: true, dependencies: [52]},
+            {id: 54, name: "Монтиране WC", start: "2024-12-24", duration: 1, phase: 7, critical: true, dependencies: [48]},
+            {id: 55, name: "Монтиране шкаф-мивка", start: "2024-12-24", duration: 1, phase: 7, critical: true, dependencies: [48]},
+            {id: 56, name: "Монтиране батерия мивка", start: "2024-12-25", duration: 1, phase: 7, critical: true, dependencies: [55]},
+            {id: 57, name: "Монтиране душ система", start: "2024-12-25", duration: 2, phase: 7, critical: true, dependencies: [48]},
+            {id: 58, name: "Монтиране контакти", start: "2024-12-26", duration: 1, phase: 7, critical: true, dependencies: [49]},
+            {id: 59, name: "Монтиране огледало", start: "2024-12-27", duration: 1, phase: 7, critical: false, dependencies: [45]},
+            {id: 60, name: "Монтиране аксесоари", start: "2024-12-27", duration: 2, phase: 7, critical: false, dependencies: [45]},
+            {id: 61, name: "Финални електрически връзки", start: "2024-12-28", duration: 1, phase: 7, critical: true, dependencies: [58]},
+            {id: 62, name: "Тестване ВиК", start: "2024-12-28", duration: 2, phase: 7, critical: true, dependencies: [54, 55, 56, 57]},
+            {id: 63, name: "Финално почистване", start: "2024-12-29", duration: 1, phase: 7, critical: true, dependencies: [61, 62]},
+            {id: 64, name: "Приемане на работата", start: "2024-12-30", duration: 1, phase: 7, critical: true, dependencies: [63]}
+        ];
+
+        // Phase colors
+        const phaseColors = {
+            1: '#667eea',
+            2: '#764ba2',
+            3: '#f093fb',
+            4: '#4facfe',
+            5: '#4facfe',
+            6: '#4facfe',
+            7: '#4facfe'
+        };
+
+        // Switch between views
+        function switchView(view) {
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.view-container').forEach(container => container.classList.remove('active'));
+            
+            if (view === 'tasklist') {
+                document.querySelector('.nav-tab:nth-child(1)').classList.add('active');
+                document.getElementById('tasklist-view').classList.add('active');
+            } else if (view === 'gantt') {
+                document.querySelector('.nav-tab:nth-child(2)').classList.add('active');
+                document.getElementById('gantt-view').classList.add('active');
+                setTimeout(() => drawGanttChart(), 100); // Delay to ensure canvas is visible
+            }
+        }
+
+        // Draw Gantt Chart
+        function drawGanttChart() {
+            const canvas = document.getElementById('ganttCanvas');
+            const ctx = canvas.getContext('2d');
+            const wrapper = document.getElementById('ganttWrapper');
+
+            // Calculate dimensions
+            const rowHeight = 40;
+            const headerHeight = 80;
+            const leftMargin = 300;
+            const rightMargin = 50;
+            const topMargin = headerHeight;
+            const bottomMargin = 50;
+            const dayWidth = 40 * ganttConfig.zoom;
+
+            // Calculate date range
+            const startDate = new Date('2024-11-11');
+            const endDate = new Date('2024-12-31');
+            const totalDays = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+
+            // Set canvas size
+            canvas.width = leftMargin + (totalDays * dayWidth) + rightMargin;
+            canvas.height = topMargin + (ganttTasks.length * rowHeight) + bottomMargin;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw header background
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, canvas.width, headerHeight);
+
+            // Draw timeline header
+            ctx.font = 'bold 14px Arial';
+            ctx.fillStyle = '#2c3e50';
+            ctx.textAlign = 'center';
+
+            for (let i = 0; i < totalDays; i++) {
+                const date = new Date(startDate);
+                date.setDate(date.getDate() + i);
+                const x = leftMargin + (i * dayWidth) + (dayWidth / 2);
+                
+                // Draw month labels
+                if (date.getDate() === 1 || i === 0) {
+                    ctx.font = 'bold 16px Arial';
+                    ctx.fillStyle = '#667eea';
+                    const monthName = date.toLocaleDateString('bg-BG', { month: 'long' });
+                    ctx.fillText(monthName.toUpperCase(), x, 25);
+                }
+
+                // Draw day numbers
+                ctx.font = '12px Arial';
+                ctx.fillStyle = '#6c757d';
+                ctx.fillText(date.getDate(), x, 50);
+
+                // Draw day of week
+                ctx.font = '10px Arial';
+                const dayName = date.toLocaleDateString('bg-BG', { weekday: 'short' });
+                ctx.fillText(dayName, x, 65);
+
+                // Draw vertical grid lines
+                ctx.strokeStyle = '#e9ecef';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(leftMargin + (i * dayWidth), headerHeight);
+                ctx.lineTo(leftMargin + (i * dayWidth), canvas.height - bottomMargin);
+                ctx.stroke();
+
+                // Highlight weekends
+                if (date.getDay() === 0 || date.getDay() === 6) {
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.02)';
+                    ctx.fillRect(leftMargin + (i * dayWidth), headerHeight, dayWidth, canvas.height - headerHeight - bottomMargin);
+                }
+            }
+
+            // Draw today line
+            const today = new Date();
+            if (today >= startDate && today <= endDate) {
+                const todayDays = Math.ceil((today - startDate) / (1000 * 60 * 60 * 24));
+                const todayX = leftMargin + (todayDays * dayWidth);
+                
+                ctx.strokeStyle = '#dc3545';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(todayX, headerHeight);
+                ctx.lineTo(todayX, canvas.height - bottomMargin);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Today label
+                ctx.fillStyle = '#dc3545';
+                ctx.font = 'bold 12px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('ДНЕС', todayX, headerHeight - 10);
+            }
+
+            // Draw tasks
+            ganttTasks.forEach((task, index) => {
+                const y = topMargin + (index * rowHeight);
+                const taskStartDate = new Date(task.start);
+                const startDays = Math.ceil((taskStartDate - startDate) / (1000 * 60 * 60 * 24));
+                const x = leftMargin + (startDays * dayWidth);
+                const width = task.duration * dayWidth;
+
+                // Draw task row background
+                if (index % 2 === 0) {
+                    ctx.fillStyle = '#f8f9fa';
+                    ctx.fillRect(0, y, canvas.width, rowHeight);
+                }
+
+                // Draw horizontal grid lines
+                ctx.strokeStyle = '#e9ecef';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+
+                // Draw task name
+                ctx.fillStyle = '#2c3e50';
+                ctx.font = '13px Arial';
+                ctx.textAlign = 'left';
+                const taskText = `${task.id}. ${task.name}`;
+                const maxWidth = leftMargin - 10;
+                if (ctx.measureText(taskText).width > maxWidth) {
+                    let truncated = taskText;
+                    while (ctx.measureText(truncated + '...').width > maxWidth && truncated.length > 0) {
+                        truncated = truncated.slice(0, -1);
+                    }
+                    ctx.fillText(truncated + '...', 5, y + rowHeight / 2 + 5);
+                } else {
+                    ctx.fillText(taskText, 5, y + rowHeight / 2 + 5);
+                }
+
+                // Draw task bar
+                const barHeight = 24;
+                const barY = y + (rowHeight - barHeight) / 2;
+
+                // Task bar background
+                ctx.fillStyle = phaseColors[task.phase];
+                if (task.critical) {
+                    ctx.fillStyle = '#dc3545';
+                }
+                ctx.fillRect(x, barY, width, barHeight);
+
+                // Progress overlay (if task is completed)
+                if (tasks[task.id]) {
+                    ctx.fillStyle = 'rgba(40, 167, 69, 0.7)';
+                    ctx.fillRect(x, barY, width, barHeight);
+                    
+                    // Checkmark
+                    ctx.fillStyle = 'white';
+                    ctx.font = 'bold 16px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('✓', x + width / 2, barY + barHeight / 2 + 6);
+                }
+
+                // Task bar border
+                ctx.strokeStyle = task.critical ? '#bd2130' : phaseColors[task.phase];
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x, barY, width, barHeight);
+
+                // Duration text on bar
+                if (width > 30) {
+                    ctx.fillStyle = tasks[task.id] ? 'white' : 'white';
+                    ctx.font = 'bold 11px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`${task.duration}д`, x + width / 2, barY + barHeight / 2 + 4);
+                }
+            });
+
+            // Draw dependencies
+            ganttTasks.forEach((task, index) => {
+                task.dependencies.forEach(depId => {
+                    const depTask = ganttTasks.find(t => t.id === depId);
+                    if (!depTask) return;
+
+                    const depIndex = ganttTasks.indexOf(depTask);
+                    
+                    const taskStartDate = new Date(task.start);
+                    const depStartDate = new Date(depTask.start);
+                    
+                    const startDays = Math.ceil((taskStartDate - startDate) / (1000 * 60 * 60 * 24));
+                    const depStartDays = Math.ceil((depStartDate - startDate) / (1000 * 60 * 60 * 24));
+                    
+                    const x1 = leftMargin + (depStartDays * dayWidth) + (depTask.duration * dayWidth);
+                    const y1 = topMargin + (depIndex * rowHeight) + (rowHeight / 2);
+                    
+                    const x2 = leftMargin + (startDays * dayWidth);
+                    const y2 = topMargin + (index * rowHeight) + (rowHeight / 2);
+
+                    // Draw dependency line
+                    ctx.strokeStyle = '#6c757d';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([4, 4]);
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    
+                    // Draw with right angle
+                    const midX = (x1 + x2) / 2;
+                    ctx.lineTo(midX, y1);
+                    ctx.lineTo(midX, y2);
+                    ctx.lineTo(x2, y2);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Draw arrow
+                    const arrowSize = 6;
+                    ctx.fillStyle = '#6c757d';
+                    ctx.beginPath();
+                    ctx.moveTo(x2, y2);
+                    ctx.lineTo(x2 - arrowSize, y2 - arrowSize);
+                    ctx.lineTo(x2 - arrowSize, y2 + arrowSize);
+                    ctx.closePath();
+                    ctx.fill();
+                });
+            });
+
+            // Add interactivity
+            setupGanttInteractivity(canvas, startDate, dayWidth, rowHeight, topMargin, leftMargin);
+        }
+
+        // Setup Gantt Chart Interactivity
+        function setupGanttInteractivity(canvas, startDate, dayWidth, rowHeight, topMargin, leftMargin) {
+            const tooltip = document.getElementById('ganttTooltip');
+
+            canvas.onmousemove = function(e) {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // Check if hovering over a task
+                let hoveredTask = null;
+                ganttTasks.forEach((task, index) => {
+                    const taskY = topMargin + (index * rowHeight);
+                    const taskStartDate = new Date(task.start);
+                    const startDays = Math.ceil((taskStartDate - startDate) / (1000 * 60 * 60 * 24));
+                    const taskX = leftMargin + (startDays * dayWidth);
+                    const taskWidth = task.duration * dayWidth;
+
+                    if (x >= taskX && x <= taskX + taskWidth && y >= taskY && y <= taskY + rowHeight) {
+                        hoveredTask = task;
+                    }
+                });
+
+                if (hoveredTask) {
+                    const titleEl = document.getElementById('tooltipTitle');
+                    const infoEl = document.getElementById('tooltipInfo');
+                    
+                    titleEl.textContent = `${hoveredTask.id}. ${hoveredTask.name}`;
+                    
+                    const startDateFormatted = new Date(hoveredTask.start).toLocaleDateString('bg-BG');
+                    const endDate = new Date(hoveredTask.start);
+                    endDate.setDate(endDate.getDate() + hoveredTask.duration - 1);
+                    const endDateFormatted = endDate.toLocaleDateString('bg-BG');
+                    
+                    let statusText = tasks[hoveredTask.id] ? '✅ Завършена' : '⏳ В очакване';
+                    let phaseText = `Фаза ${hoveredTask.phase}`;
+                    let criticalText = hoveredTask.critical ? '🔥 Критична задача' : '';
+                    let depsText = '';
+                    
+                    if (hoveredTask.dependencies.length > 0) {
+                        depsText = `Зависи от: ${hoveredTask.dependencies.join(', ')}`;
+                    }
+                    
+                    infoEl.innerHTML = `
+                        <div>${phaseText} ${criticalText}</div>
+                        <div>Начало: ${startDateFormatted}</div>
+                        <div>Край: ${endDateFormatted}</div>
+                        <div>Продължителност: ${hoveredTask.duration} дни</div>
+                        <div>${statusText}</div>
+                        ${depsText ? `<div>${depsText}</div>` : ''}
+                    `;
+                    
+                    tooltip.classList.add('show');
+                    tooltip.style.left = (e.clientX + 15) + 'px';
+                    tooltip.style.top = (e.clientY + 15) + 'px';
+                } else {
+                    tooltip.classList.remove('show');
+                }
+            };
+
+            canvas.onmouseleave = function() {
+                tooltip.classList.remove('show');
+            };
+
+            // Pan functionality
+            canvas.onmousedown = function(e) {
+                ganttConfig.isDragging = true;
+                ganttConfig.dragStartX = e.clientX - ganttConfig.offsetX;
+                ganttConfig.dragStartY = e.clientY - ganttConfig.offsetY;
+            };
+
+            canvas.onmouseup = function() {
+                ganttConfig.isDragging = false;
+            };
+
+            canvas.onmousemove = function(e) {
+                if (ganttConfig.isDragging) {
+                    ganttConfig.offsetX = e.clientX - ganttConfig.dragStartX;
+                    ganttConfig.offsetY = e.clientY - ganttConfig.dragStartY;
+                    // Note: Full pan implementation would require redrawing
+                }
+            };
+        }
+
+        // Zoom Gantt Chart
+        function zoomGantt(direction) {
+            if (direction > 0) {
+                ganttConfig.zoom = Math.min(ganttConfig.zoom * 1.2, 3);
+            } else {
+                ganttConfig.zoom = Math.max(ganttConfig.zoom * 0.8, 0.5);
+            }
+            drawGanttChart();
+        }
+
+        // Reset Gantt Zoom
+        function resetGanttZoom() {
+            ganttConfig.zoom = 1;
+            ganttConfig.offsetX = 0;
+            ganttConfig.offsetY = 0;
+            drawGanttChart();
+        }
+
+        // Load saved progress
+        function loadProgress() {
+            const saved = localStorage.getItem('bathroomRenovationTasks');
+            if (saved) {
+                tasks = JSON.parse(saved);
+            } else {
+                // Initialize all tasks as uncompleted
+                for (let i = 1; i <= totalTasksCount; i++) {
+                    tasks[i] = false;
+                }
+            }
+            updateUI();
+        }
+
+        // Save progress
+        function saveProgress() {
+            localStorage.setItem('bathroomRenovationTasks', JSON.stringify(tasks));
+        }
+
+        // Toggle task completion
+        function toggleTask(taskId) {
+            tasks[taskId] = !tasks[taskId];
+            saveProgress();
+            updateUI();
+            
+            // Update visual state of the task
+            const taskElement = document.querySelector(`.task[data-task-id="${taskId}"]`);
+            if (tasks[taskId]) {
+                taskElement.classList.add('completed');
+            } else {
+                taskElement.classList.remove('completed');
+            }
+        }
+
+        // Update UI with current progress
+        function updateUI() {
+            let completed = 0;
+            
+            // Update checkboxes and task states
+            for (let i = 1; i <= totalTasksCount; i++) {
+                const checkbox = document.querySelector(`.task[data-task-id="${i}"] .task-checkbox`);
+                const taskElement = document.querySelector(`.task[data-task-id="${i}"]`);
+                
+                if (checkbox) {
+                    checkbox.checked = tasks[i];
+                }
+                
+                if (taskElement) {
+                    if (tasks[i]) {
+                        taskElement.classList.add('completed');
+                        completed++;
+                    } else {
+                        taskElement.classList.remove('completed');
+                    }
+                }
+            }
+            
+            const remaining = totalTasksCount - completed;
+            const percent = Math.round((completed / totalTasksCount) * 100);
+            
+            // Update statistics
+            document.getElementById('totalTasks').textContent = totalTasksCount;
+            document.getElementById('completedTasks').textContent = completed;
+            document.getElementById('remainingTasks').textContent = remaining;
+            document.getElementById('progressPercent').textContent = percent + '%';
+            
+            // Update progress bar
+            const progressBar = document.getElementById('timelineProgress');
+            progressBar.style.width = percent + '%';
+            progressBar.textContent = percent + '%';
+        }
+
+        // Toggle phase visibility
+        function togglePhase(phaseId) {
+            const content = document.getElementById(phaseId + '-content');
+            const icon = document.getElementById(phaseId + '-icon');
+            
+            content.classList.toggle('active');
+            icon.classList.toggle('rotated');
+        }
+
+        // Export data as JSON
+        function exportData() {
+            const dataStr = JSON.stringify(tasks, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'remont-banya-progress.json';
+            link.click();
+        }
+
+        // Mark all as completed
+        function markAllCompleted() {
+            if (confirm('Сигурни ли сте, че искате да маркирате всички задачи като завършени?')) {
+                for (let i = 1; i <= totalTasksCount; i++) {
+                    tasks[i] = true;
+                }
+                saveProgress();
+                updateUI();
+            }
+        }
+
+        // Reset all progress
+        function resetProgress() {
+            if (confirm('Сигурни ли сте, че искате да нулирате целия прогрес? Това действие не може да бъде отменено!')) {
+                for (let i = 1; i <= totalTasksCount; i++) {
+                    tasks[i] = false;
+                }
+                saveProgress();
+                updateUI();
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+        });
+    </script>
+</body>
+</html>
